@@ -4,13 +4,15 @@
 #include <MinHook.h>
 #include "globals.h"
 #include "config.h"
+#include "loader_api.h"
 
 bool myCheckBox = false;
 int counter = 0;
+static const PaxLoaderApi* api;
 
 //Will run once at game start, use it to setup hooks, offset address, initialize stuff...
 void BaseMod::OnAttach() {
-	std::cout << "This is a call from test mod attach function! dll handle is : " << mhfdll_addy << std::endl;
+	std::cout << "This is a call from test mod attach function! dll handle is : " << mhfdll_addy << ", edition : " << (api->edition == PAX_LGE ? "LGE" : "HGE") << std::endl;
 }
 
 //Will run once at game end, loader doesn't use it for now
@@ -48,5 +50,10 @@ void BaseMod::OnUpdateQuest() {
 extern "C" {
 	__declspec(dllexport) Mod* createMod() {
 		return new BaseMod(NAME, DISPLAY_NAME, VERSION, REQUIRED_VERSION, HGE_ONLY);
+	}
+
+	__declspec(dllexport) int setLoaderApi(const PaxLoaderApi* loader) {
+		api = loader;
+		return PAX_HGE;
 	}
 }

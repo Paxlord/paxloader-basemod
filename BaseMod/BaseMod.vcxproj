@@ -167,9 +167,9 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="binutils.h" />
     <ClInclude Include="config.h" />
     <ClInclude Include="globals.h" />
+    <ClInclude Include="loader_api.h" />
     <ClInclude Include="imgui\imconfig.h" />
     <ClInclude Include="imgui\imgui.h" />
     <ClInclude Include="imgui\imgui_impl_dx9.h" />

@@ -4,9 +4,6 @@
     <ClInclude Include="BaseMod.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="binutils.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="mod.h">
       <Filter>Header Files</Filter>
     </ClInclude>
